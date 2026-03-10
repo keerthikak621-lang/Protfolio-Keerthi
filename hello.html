@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keerthika | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Source+Sans+3:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+        :root {
+            --primary-bg: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --text-primary: #f1f5f9;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        
+        .profile-ring {
+            background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+            padding: 4px;
+            border-radius: 50%;
+        }
+        
+        .skill-tag {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.2));
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-tag:hover {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(168, 85, 247, 0.4));
+            transform: translateY(-2px);
+        }
+        
+        .learning-tag {
+            background: rgba(236, 72, 153, 0.15);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .learning-tag:hover {
+            background: rgba(236, 72, 153, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .social-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.5);
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+        
+        .status-completed {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+        }
+        
+        .status-progress {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+        
+        .status-planning {
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+        }
+        
+        .input-field {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+            outline: none;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.6);
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        @keyframes slideUp {
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        
+        .bg-pattern {
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(236, 72, 153, 0.05) 0%, transparent 30%);
+        }
+        
+        .scrollbar-thin::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+        }
+        
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.5);
+            border-radius: 3px;
+        }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-pattern">
+  <div class="h-full overflow-auto scrollbar-thin">
+   <div class="min-h-full px-4 py-8 md:py-12">
+    <div class="max-w-4xl mx-auto"><!-- Header Section -->
+     <header class="text-center mb-12 fade-in">
+      <div class="inline-block profile-ring mb-6 animate-float">
+    <div class="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden">
+        <img src="My Image.png" alt="Keerthika" class="w-full h-full object-cover rounded-full">
+    </div>
+</div>
+      <h1 id="display-name" class="font-display text-4xl md:text-5xl lg:text-6xl font-bold gradient-text mb-4">Keerthika</h1>
+      <p id="display-tagline" class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">Full Stack Developer &amp; Cloud Technology Enthusiast</p><!-- Social Links -->
+      <div class="flex justify-center gap-4 mt-6"><a href="https://github.com/keerthikak621-lang/Protfolio-Keerthi.git" target="_blank" rel="noopener noreferrer" class="social-btn glass-card p-3 rounded-xl hover:bg-indigo-500/20"> <i data-lucide="github" class="w-6 h-6 text-slate-300"></i> </a> <a href="https://www.linkedin.com/in/keerthika-k-22441a309" target="_blank" rel="noopener noreferrer" class="social-btn glass-card p-3 rounded-xl hover:bg-indigo-500/20"> <i data-lucide="linkedin" class="w-6 h-6 text-slate-300"></i> </a> <a href="mailto:keerthikak621@gmail.com" class="social-btn glass-card p-3 rounded-xl hover:bg-indigo-500/20"> <i data-lucide="mail" class="w-6 h-6 text-slate-300"></i> </a>
+      </div>
+     </header><!-- About Section -->
+     <section class="glass-card rounded-2xl p-6 md:p-8 mb-8 slide-up delay-100">
+      <div class="flex items-center gap-3 mb-4">
+       <div class="p-2 bg-indigo-500/20 rounded-lg"><i data-lucide="user" class="w-5 h-5 text-indigo-400"></i>
+       </div>
+       <h2 class="font-display text-2xl md:text-3xl font-semibold text-white">About Me</h2>
+      </div>
+      <p class="text-slate-300 leading-relaxed text-base md:text-lg">I am a passionate learner interested in software development and cloud technologies. Currently I am improving my skills in programming, web development, and databases. I enjoy solving coding problems and building small projects. My goal is to become a Full Stack Developer and work on innovative technology solutions.</p>
+     </section><!-- Skills Section -->
+     <section class="glass-card rounded-2xl p-6 md:p-8 mb-8 slide-up delay-200">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="p-2 bg-purple-500/20 rounded-lg"><i data-lucide="code-2" class="w-5 h-5 text-purple-400"></i>
+       </div>
+       <h2 class="font-display text-2xl md:text-3xl font-semibold text-white">Skills</h2>
+      </div>
+      <div class="flex flex-wrap gap-3"><span class="skill-tag px-4 py-2 rounded-full text-slate-200 font-medium"> <i data-lucide="file-code" class="w-4 h-4 inline mr-2"></i>HTML </span> <span class="skill-tag px-4 py-2 rounded-full text-slate-200 font-medium"> <i data-lucide="braces" class="w-4 h-4 inline mr-2"></i>JavaScript </span> <span class="skill-tag px-4 py-2 rounded-full text-slate-200 font-medium"> <i data-lucide="git-branch" class="w-4 h-4 inline mr-2"></i>Git </span> <span class="skill-tag px-4 py-2 rounded-full text-slate-200 font-medium"> <i data-lucide="terminal" class="w-4 h-4 inline mr-2"></i>Linux </span> <span class="skill-tag px-4 py-2 rounded-full text-slate-200 font-medium"> <i data-lucide="database" class="w-4 h-4 inline mr-2"></i>SQL </span>
+      </div>
+     </section><!-- Learning Goals Section -->
+     <section class="glass-card rounded-2xl p-6 md:p-8 mb-8 slide-up delay-300">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="p-2 bg-pink-500/20 rounded-lg"><i data-lucide="rocket" class="w-5 h-5 text-pink-400"></i>
+       </div>
+       <h2 class="font-display text-2xl md:text-3xl font-semibold text-white">Learning Goals</h2>
+      </div>
+      <div class="flex flex-wrap gap-3"><span class="learning-tag px-4 py-2 rounded-full text-slate-200 font-medium"> <i data-lucide="palette" class="w-4 h-4 inline mr-2"></i>CSS </span> <span class="learning-tag px-4 py-2 rounded-full text-slate-200 font-medium"> <i data-lucide="atom" class="w-4 h-4 inline mr-2"></i>React </span> <span class="learning-tag px-4 py-2 rounded-full text-slate-200 font-medium"> <i data-lucide="server" class="w-4 h-4 inline mr-2"></i>Node.js </span> <span class="learning-tag px-4 py-2 rounded-full text-slate-200 font-medium"> <i data-lucide="cloud" class="w-4 h-4 inline mr-2"></i>AWS </span> <span class="learning-tag px-4 py-2 rounded-full text-slate-200 font-medium"> <i data-lucide="container" class="w-4 h-4 inline mr-2"></i>Docker </span>
+      </div>
+     </section><!-- Projects Section -->
+     <section class="glass-card rounded-2xl p-6 md:p-8 mb-8 slide-up delay-400">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="p-2 bg-indigo-500/20 rounded-lg"><i data-lucide="folder-open" class="w-5 h-5 text-indigo-400"></i>
+       </div>
+       <h2 class="font-display text-2xl md:text-3xl font-semibold text-white">Projects</h2>
+      </div>
+      <div class="grid gap-4"><!-- Project 1 -->
+       <div class="project-card bg-slate-800/50 rounded-xl p-5 border border-slate-700/50">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+         <div class="flex items-center gap-3">
+          <div class="p-2 bg-indigo-500/20 rounded-lg"><i data-lucide="globe" class="w-5 h-5 text-indigo-400"></i>
+          </div>
+          <div>
+           <h3 class="font-semibold text-white text-lg">Portfolio Website</h3>
+           <p class="text-slate-400 text-sm">HTML</p>
+          </div>
+         </div><span class="status-completed px-3 py-1 rounded-full text-sm font-medium w-fit"> <i data-lucide="check-circle" class="w-4 h-4 inline mr-1"></i>Completed </span>
+        </div>
+       </div><!-- Project 2 -->
+       <div class="project-card bg-slate-800/50 rounded-xl p-5 border border-slate-700/50">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+         <div class="flex items-center gap-3">
+          <div class="p-2 bg-purple-500/20 rounded-lg"><i data-lucide="users" class="w-5 h-5 text-purple-400"></i>
+          </div>
+          <div>
+           <h3 class="font-semibold text-white text-lg">Student Management System</h3>
+           <p class="text-slate-400 text-sm">Java</p>
+          </div>
+         </div><span class="status-progress px-3 py-1 rounded-full text-sm font-medium w-fit"> <i data-lucide="loader" class="w-4 h-4 inline mr-1"></i>In Progress </span>
+        </div>
+       </div><!-- Project 3 -->
+       <div class="project-card bg-slate-800/50 rounded-xl p-5 border border-slate-700/50">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+         <div class="flex items-center gap-3">
+          <div class="p-2 bg-pink-500/20 rounded-lg"><i data-lucide="check-square" class="w-5 h-5 text-pink-400"></i>
+          </div>
+          <div>
+           <h3 class="font-semibold text-white text-lg">Task Manager App</h3>
+           <p class="text-slate-400 text-sm">JavaScript</p>
+          </div>
+         </div><span class="status-planning px-3 py-1 rounded-full text-sm font-medium w-fit"> <i data-lucide="lightbulb" class="w-4 h-4 inline mr-1"></i>Planning </span>
+        </div>
+       </div>
+      </div>
+     </section><!-- Contact Form Section -->
+     <section class="glass-card rounded-2xl p-6 md:p-8 mb-8 slide-up delay-500">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="p-2 bg-purple-500/20 rounded-lg"><i data-lucide="send" class="w-5 h-5 text-purple-400"></i>
+       </div>
+       <h2 class="font-display text-2xl md:text-3xl font-semibold text-white">Get In Touch</h2>
+      </div>
+      <form id="contact-form" class="space-y-5">
+       <div><label for="contact-name" class="block text-slate-300 font-medium mb-2"> <i data-lucide="user" class="w-4 h-4 inline mr-2"></i>Name </label> <input type="text" id="contact-name" name="name" required class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-slate-500" placeholder="Your name">
+       </div>
+       <div><label for="contact-email" class="block text-slate-300 font-medium mb-2"> <i data-lucide="mail" class="w-4 h-4 inline mr-2"></i>Email </label> <input type="email" id="contact-email" name="email" required class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-slate-500" placeholder="your@email.com">
+       </div>
+       <div><label for="contact-message" class="block text-slate-300 font-medium mb-2"> <i data-lucide="message-square" class="w-4 h-4 inline mr-2"></i>Message </label> <textarea id="contact-message" name="message" rows="4" class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-slate-500 resize-none" placeholder="Write your message here..."></textarea>
+       </div><button type="submit" class="submit-btn w-full py-3 px-6 rounded-xl text-white font-semibold flex items-center justify-center gap-2"> <i data-lucide="send" class="w-5 h-5"></i> Send Message </button>
+       <div id="form-success" class="hidden bg-green-500/20 border border-green-500/30 rounded-xl p-4 text-center"><i data-lucide="check-circle" class="w-6 h-6 text-green-400 inline mr-2"></i> <span class="text-green-400 font-medium">Message sent successfully!</span>
+       </div>
+      </form>
+     </section><!-- Footer -->
+     <footer class="text-center py-8 slide-up delay-500">
+      <div class="flex justify-center items-center gap-2 text-slate-400"><i data-lucide="sparkles" class="w-4 h-4 text-indigo-400"></i> <span>© 2025 <span id="footer-name">Keerthika</span> | Built with passion</span> <i data-lucide="heart" class="w-4 h-4 text-pink-400"></i>
+      </div>
+     </footer>
+    </div>
+   </div>
+  </div>
+  <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Default configuration
+        const defaultConfig = {
+            name: 'Keerthika',
+            tagline: 'Full Stack Developer & Cloud Technology Enthusiast',
+            email: 'keerthikak621@gmail.com',
+            background_color: '#0f172a',
+            card_color: '#1e293b',
+            text_color: '#f1f5f9',
+            accent_color: '#6366f1',
+            secondary_color: '#a855f7'
+        };
+        
+        // Element SDK initialization
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange: async (config) => {
+                    const name = config.name || defaultConfig.name;
+                    const tagline = config.tagline || defaultConfig.tagline;
+                    
+                    document.getElementById('display-name').textContent = name;
+                    document.getElementById('display-tagline').textContent = tagline;
+                    document.getElementById('profile-initial').textContent = name.charAt(0).toUpperCase();
+                    document.getElementById('footer-name').textContent = name;
+                },
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.card_color || defaultConfig.card_color,
+                            set: (value) => {
+                                config.card_color = value;
+                                window.elementSdk.setConfig({ card_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.accent_color || defaultConfig.accent_color,
+                            set: (value) => {
+                                config.accent_color = value;
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_color || defaultConfig.secondary_color,
+                            set: (value) => {
+                                config.secondary_color = value;
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ['name', config.name || defaultConfig.name],
+                    ['tagline', config.tagline || defaultConfig.tagline],
+                    ['email', config.email || defaultConfig.email]
+                ])
+            });
+        }
+        
+        // Contact form handling
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show success message
+            formSuccess.classList.remove('hidden');
+            
+            // Reset form
+            contactForm.reset();
+            
+            // Hide success message after 3 seconds
+            setTimeout(() => {
+                formSuccess.classList.add('hidden');
+            }, 3000);
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9da082ee34877fc8',t:'MTc3MzEyNjc1MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
